@@ -101,6 +101,10 @@ INSERT INTO tasa_pension (id_sistema_pension, tipo_comision, pct_aporte, pct_pri
 SELECT id_sistema_pension, 'FLUJO', 10.00, 1.37, 1.55, DATE '2026-01-01'
 FROM sistema_pension WHERE nombre = 'AFP Integra';
 
+INSERT INTO tasa_pension (id_sistema_pension, tipo_comision, pct_aporte, pct_prima, pct_comision, vigente_desde)
+SELECT id_sistema_pension, 'MIXTA', 10.00, 1.37, 0.00, DATE '2026-01-01'
+FROM sistema_pension WHERE nombre = 'AFP Integra';
+
 INSERT INTO parametro_general (codigo, valor, descripcion, vigente_desde) VALUES
                                                                               ('ONP',     13.00, 'Aporte ONP del trabajador (%)',        DATE '2026-01-01'),
                                                                               ('ESSALUD',  9.00, 'Aporte EsSalud del empleador (%)',     DATE '2026-01-01');
