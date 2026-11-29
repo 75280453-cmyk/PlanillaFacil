@@ -99,3 +99,25 @@ export interface ResumenMensual {
   totalNeto: number;
   totalEssalud: number;
 }
+
+// ---------- Parámetros y Tasas de Pensión ----------
+
+export interface ParametroGeneral {
+  idParametro?: number;
+  codigo: string;
+  valor: number;
+  descripcion: string;
+  vigenteDesde: string;
+}
+
+export interface TasaPension {
+  idTasa: number;
+  idSistemaPension?: number;
+  sistemaPension?: string;
+  entidadPension?: string;
+  tipoComision: TipoComision;
+  pctAporte: number;
+  pctPrima: number;
+  pctComision: number;
+  vigenteDesde: string;
+}

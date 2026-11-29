@@ -3,9 +3,11 @@ import type {
   Boleta,
   DatosAsistencia,
   DatosTrabajador,
+  ParametroGeneral,
   Periodo,
   ResumenMensual,
   SistemaPension,
+  TasaPension,
   Trabajador,
 } from "./tipos";
 
@@ -109,6 +111,14 @@ export const api = {
   calcularPlanilla: (idPeriodo: number) => pedir<Boleta[]>("POST", "/planilla/calcular", { idPeriodo }),
   resumen: (idPeriodo: number) => pedir<ResumenMensual>("GET", `/planilla/resumen?idPeriodo=${idPeriodo}`),
   boletas: (idPeriodo: number) => pedir<Boleta[]>("GET", `/boletas?idPeriodo=${idPeriodo}`),
+
+  parametros: () => pedir<ParametroGeneral[]>("GET", "/parametros"),
+  actualizarParametro: (codigo: string, valor: number, descripcion: string) =>
+      pedir<ParametroGeneral>("PUT", `/parametros/${encodeURIComponent(codigo)}`, { valor, descripcion }),
+
+  tasasPension: () => pedir<TasaPension[]>("GET", "/tasas-pension"),
+  actualizarTasaPension: (idTasa: number, pctAporte: number, pctPrima: number, pctComision: number) =>
+      pedir<TasaPension>("PUT", `/tasas-pension/${idTasa}`, { pctAporte, pctPrima, pctComision }),
 };
 
 /** Dirección del PDF de una boleta (se abre en otra pestaña con el token de sesión). */

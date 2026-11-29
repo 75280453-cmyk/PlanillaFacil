@@ -8,6 +8,7 @@ import type { SistemaPension, Trabajador } from "../servicios/tipos";
 export function PantallaTrabajadores() {
   const [trabajadores, setTrabajadores] = useState<Trabajador[]>([]);
   const [sistemas, setSistemas] = useState<SistemaPension[]>([]);
+  const [busqueda, setBusqueda] = useState("");
   const [editando, setEditando] = useState<Trabajador | null>(null);
   const [idSeleccionado, setIdSeleccionado] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +39,18 @@ export function PantallaTrabajadores() {
     void cargar();
   }
 
+  const termino = busqueda.trim().toLowerCase();
+  const filtrados = termino
+      ? trabajadores.filter(
+          (t) =>
+              t.dni.includes(termino) ||
+              `${t.nombres} ${t.apellidos}`.toLowerCase().includes(termino) ||
+              `${t.apellidos} ${t.nombres}`.toLowerCase().includes(termino)
+      )
+      : trabajadores;
+
   const trabajadorEnCartelera =
-      editando ?? trabajadores.find((t) => t.id === idSeleccionado) ?? trabajadores[0] ?? null;
+      editando ?? filtrados.find((t) => t.id === idSeleccionado) ?? filtrados[0] ?? null;
 
   return (
       <>
@@ -48,18 +59,41 @@ export function PantallaTrabajadores() {
 
         <div className="dos-columnas">
           <section>
-            <h2>Trabajadores activos ({trabajadores.length})</h2>
-            <TablaTrabajadores
-                trabajadores={trabajadores}
-                idEditando={editando?.id ?? null}
-                idSeleccionado={trabajadorEnCartelera?.id ?? null}
-                alSeleccionar={(t) => setIdSeleccionado(t.id)}
-                alEditar={(t) => {
-                  setAviso(null);
-                  setEditando(t);
-                  setIdSeleccionado(t.id);
-                }}
-            />
+            <div className="en-linea" style={{ justifyContent: "space-between", marginBottom: "0.75rem" }}>
+              <h2 style={{ margin: 0 }}>
+                Trabajadores activos ({filtrados.length}{termino ? ` de ${trabajadores.length}` : ""})
+              </h2>
+              <div className="en-linea">
+                <input
+                    type="search"
+                    value={busqueda}
+                    onChange={(e) => setBusqueda(e.target.value)}
+                    placeholder="Buscar por DNI o nombre..."
+                    aria-label="Buscar trabajador por DNI o nombre"
+                />
+                {busqueda && (
+                    <button type="button" className="secundario" onClick={() => setBusqueda("")}>
+                      Limpiar
+                    </button>
+                )}
+              </div>
+            </div>
+
+            {termino && filtrados.length === 0 ? (
+                <p className="vacio">No se encontró ningún trabajador con "{busqueda}".</p>
+            ) : (
+                <TablaTrabajadores
+                    trabajadores={filtrados}
+                    idEditando={editando?.id ?? null}
+                    idSeleccionado={trabajadorEnCartelera?.id ?? null}
+                    alSeleccionar={(t) => setIdSeleccionado(t.id)}
+                    alEditar={(t) => {
+                      setAviso(null);
+                      setEditando(t);
+                      setIdSeleccionado(t.id);
+                    }}
+                />
+            )}
 
             <CredencialElencoVIP
                 trabajador={trabajadorEnCartelera}
