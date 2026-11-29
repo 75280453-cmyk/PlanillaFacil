@@ -1,0 +1,175 @@
+.anfitrion-contenedor {
+    position: fixed;
+    bottom: 0;
+    z-index: 40;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-width: 170px;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
+}
+
+.lado-derecha {
+    right: 2.5rem;
+}
+
+.lado-izquierda {
+    left: 2.5rem;
+}
+
+.anfitrion-sprite {
+    height: var(--altura-anfitrion, 440px);
+    width: auto;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* --- GLOBO DE DIÁLOGO VIP --- */
+/* --- GLOBO DE DIÁLOGO VIP --- */
+.anfitrion-globo {
+    position: absolute !important;
+    bottom: 340px !important;
+    top: auto !important;
+    left: auto;
+    right: auto;
+    transform: none !important;
+    z-index: 60 !important;
+    width: 245px !important;
+    max-width: 245px !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, rgba(24, 12, 16, 0.96), rgba(14, 8, 12, 0.98)) !important;
+    border: 1px solid rgba(212, 175, 55, 0.7) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 0 12px rgba(212, 175, 55, 0.14) !important;
+    color: #f6e7c1 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0.01em !important;
+    pointer-events: none !important;
+    animation: aparecerGlobo 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anfitrion-globo-titulo {
+    display: block !important;
+    font-size: 0.68rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: #d4af37 !important;
+    margin-bottom: 0.25rem !important;
+    font-weight: 700 !important;
+}
+
+/* Globo cuando el chico está a la derecha -> sale hacia la izquierda */
+.lado-derecha .anfitrion-globo {
+    right: 175px !important;
+    left: auto !important;
+    text-align: right !important;
+}
+
+.lado-derecha .anfitrion-globo::after {
+    content: "";
+    position: absolute;
+    bottom: 14px;
+    right: -8px;
+    border-width: 8px 0 8px 8px;
+    border-style: solid;
+    border-color: transparent transparent transparent rgba(212, 175, 55, 0.75);
+}
+
+/* Globo cuando la chica está a la izquierda -> sale hacia la derecha */
+.lado-izquierda .anfitrion-globo {
+    left: 175px !important;
+    right: auto !important;
+    text-align: left !important;
+}
+
+.lado-izquierda .anfitrion-globo::after {
+    content: "";
+    position: absolute;
+    bottom: 14px;
+    left: -8px;
+    border-width: 8px 8px 8px 0;
+    border-style: solid;
+    border-color: transparent rgba(212, 175, 55, 0.75) transparent transparent;
+}
+
+/* Globo cuando la chica está a la izquierda -> sale hacia la derecha */
+.lado-izquierda .anfitrion-globo {
+    left: 85%;
+    text-align: left;
+}
+
+.lado-izquierda .anfitrion-globo::after {
+    content: "";
+    position: absolute;
+    bottom: 14px;
+    left: -8px;
+    border-width: 8px 8px 8px 0;
+    border-style: solid;
+    border-color: transparent rgba(212, 175, 55, 0.75) transparent transparent;
+}
+
+@keyframes aparecerGlobo {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Entradas direccionales naturales */
+.anim-entrar-derecha {
+    animation: deslizarDesdeDerecha 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-entrar-izquierda {
+    animation: deslizarDesdeIzquierda 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-respirar {
+    animation: respiracionSutil 3.6s ease-in-out infinite;
+}
+
+@keyframes deslizarDesdeDerecha {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes deslizarDesdeIzquierda {
+    0% {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes respiracionSutil {
+    0%, 100% {
+        transform: scaleY(1) translateY(0);
+    }
+    50% {
+        transform: scaleY(1.01) translateY(-1px);
+    }
+}

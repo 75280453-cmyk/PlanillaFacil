@@ -67,7 +67,18 @@ export function PantallaPlanilla() {
     setPeriodos((actuales) => ordenar([...actuales, nuevo]));
     setIdPeriodo(nuevo.idPeriodo);
     setMostrarNuevoPeriodo(false);
-    setAviso(`Se abrió ${nombrePeriodo(nuevo.anio, nuevo.mes)}`);
+    const etiqueta = nombrePeriodo(nuevo.anio, nuevo.mes);
+    setAviso(`Se abrió ${etiqueta}`);
+
+    window.dispatchEvent(
+        new CustomEvent("planillafacil:anfitrion", {
+          detail: {
+            estado: "saludando",
+            mensaje: `¡Mesa abierta para ${etiqueta}! Todo listo para registrar asistencias.`,
+            duracion: 3800,
+          },
+        })
+    );
   }
 
   async function calcular() {
@@ -80,6 +91,16 @@ export function PantallaPlanilla() {
       setResumen(await api.resumen(idPeriodo));
       setError(null);
       setAviso(`Planilla calculada: ${generadas.length} boleta(s)`);
+
+      window.dispatchEvent(
+          new CustomEvent("planillafacil:anfitrion", {
+            detail: {
+              estado: "celebrando",
+              mensaje: `¡Jugada perfecta! Se calcularon ${generadas.length} boleta(s) sin errores.`,
+              duracion: 4000,
+            },
+          })
+      );
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -98,6 +119,16 @@ export function PantallaPlanilla() {
       const etiquetaMes = nombrePeriodo(actualizado.anio, actualizado.mes);
       setAviso(`Se cerró ${etiquetaMes}`);
       setPeriodoRecienSellado(etiquetaMes);
+
+      window.dispatchEvent(
+          new CustomEvent("planillafacil:anfitrion", {
+            detail: {
+              estado: "celebrando",
+              mensaje: `¡Período de ${etiquetaMes} sellado y cerrado con broche de oro!`,
+              duracion: 4500,
+            },
+          })
+      );
     } catch (e) {
       setError((e as Error).message);
     } finally {

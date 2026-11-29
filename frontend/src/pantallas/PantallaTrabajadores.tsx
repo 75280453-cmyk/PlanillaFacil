@@ -35,7 +35,23 @@ export function PantallaTrabajadores() {
   function guardado(t: Trabajador, eraNuevo: boolean) {
     setEditando(null);
     setIdSeleccionado(t.id);
-    setAviso(eraNuevo ? `Se registró a ${t.nombres} ${t.apellidos}` : `Se actualizó a ${t.nombres} ${t.apellidos}`);
+    const textoAviso = eraNuevo
+        ? `Se registró a ${t.nombres} ${t.apellidos}`
+        : `Se actualizó a ${t.nombres} ${t.apellidos}`;
+    setAviso(textoAviso);
+
+    window.dispatchEvent(
+        new CustomEvent("planillafacil:anfitrion", {
+          detail: {
+            estado: "celebrando",
+            mensaje: eraNuevo
+                ? `¡Bienvenido al elenco, ${t.nombres} ${t.apellidos}!`
+                : `Ficha de ${t.nombres} ${t.apellidos} actualizada con éxito.`,
+            duracion: 3800,
+          },
+        })
+    );
+
     void cargar();
   }
 

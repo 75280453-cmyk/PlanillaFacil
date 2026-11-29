@@ -1,3 +1,5 @@
+import { EfectosSonidoVIP } from "./componentes/EfectosSonidoVIP";
+import { LluviaEscenario } from "./componentes/LluviaEscenario";
 import { useEffect, useState } from "react";
 import { AnfitrionEscenario } from "./componentes/AnfitrionEscenario";
 import { CursorCabaret } from "./componentes/CursorCabaret";
@@ -37,6 +39,7 @@ export function App() {
             <AnfitrionEscenario />
             <FocoEscenario />
             <TelonCabaret />
+            <LluviaEscenario />
             <CursorCabaret />
             <EfectoCartas3D />
             <NotificacionesVIP />
@@ -61,11 +64,12 @@ export function App() {
                                     <h1>PlanillaFácil</h1>
                                 </div>
                                 <div className="controles-salon">
-                  <span style={{ fontSize: "0.85rem", opacity: 0.9 }}>
-                    ♦ {sesion.usuario.nombre}
-                  </span>
+  <span style={{ fontSize: "0.85rem", opacity: 0.9 }}>
+    ♦ {sesion.usuario.nombre}
+  </span>
                                     <SelectorEscenario />
                                     <MusicaCabaret />
+                                    <EfectosSonidoVIP />
                                     <button type="button" onClick={salir} title="Cerrar sesión">
                                         Salir
                                     </button>
