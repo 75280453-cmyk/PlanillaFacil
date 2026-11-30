@@ -1,52 +1,64 @@
 # PlanillaFácil
 
-Sistema de planilla para microempresas peruanas (1 a 10 trabajadores).
-Proyecto final de Construcción de Software.
+Sistema web de planilla mensual para microempresas peruanas (1 a 10 trabajadores).
 
 ## Equipo
 
 | Integrante | Rol |
 |---|---|
 | Joe | Jefe de Proyecto, estructura y reglas de negocio |
-| Marina | Planificación |
-| Miguel | Boleta, pruebas |
-| Gabriel | Frontend y API KEYS|
+| Marina | Análisis y documentación |
+| Miguel | Persistencia, boletas y pruebas |
+| Gabriel | Frontend y API REST |
+
 ## Arquitectura
 
-Por capas: `dominio` → `aplicacion` → `infraestructura`.
+Arquitectura por capas: `dominio` → `aplicacion` → `infraestructura`.
 
-```
+```text
 src/main/java/pe/edu/continental/planillafacil/
 ├── dominio/
-│   ├── modelo/        records y enums
+│   ├── modelo/        entidades y enums
 │   ├── excepcion/     excepciones propias
 │   └── CalculadoraPlanilla.java
-├── aplicacion/        
-└── infraestructura/   
+├── aplicacion/        puertos y ServicioPlanilla
+└── infraestructura/   persistencia (JPA/Hibernate), PDF y API REST (web)
+
+## Requisitos
+
+* **Java JDK 26** y **Maven** (recomendado usar IntelliJ IDEA)
+* **Docker** (para el contenedor de PostgreSQL)
+* **Node.js 20 LTS** o superior y **npm**
+
+## Cómo ejecutar el sistema
+
+### 1. Base de datos (PostgreSQL)
+Abre Docker Desktop y ejecuta el siguiente comando desde la terminal en la raíz del proyecto:
+
+```bash
+docker compose up -d
 ```
 
-## Cómo ejecutar las pruebas
+### 2. Servidor Backend (API REST)
+1. Abre la carpeta raíz `PlanillaFacil` en IntelliJ IDEA y espera a que Maven descargue las dependencias.
+2. Ubica y ejecuta la clase `ServidorPlanilla.java` (dentro del paquete `web`).
+3. Comprueba que el servidor esté activo ingresando en tu navegador a:  
+   `http://localhost:8080/api/salud`
 
+### 3. Frontend (React + Vite)
+Abre una terminal dentro de la carpeta `frontend` y ejecuta:
+
+```bash
+npm install
+npm run dev
 ```
-mvn test
-```
 
-Requisitos: JDK 26 y Maven.
-
-## Estado del proyecto
-
-| Hito | Estado |
-|---|---|
-| Dominio y cálculo de planilla | En progreso |
-| Aplicación (puertos y servicio) | Pendiente |
-| Persistencia (JPA) | Pendiente |
-| Interfaz | Pendiente |
-| Boletas PDF y reportes | Pendiente |
+Luego abre en tu navegador la URL que indique Vite (por defecto `http://localhost:5173`).
 
 ## Pruebas
 
-Ver [docs/pruebas.md](docs/pruebas.md).
+Para ejecutar las pruebas unitarias y de servicio:
 
-## Fuera de alcance (mejoras futuras)
-
-Quinta categoría, gratificaciones, CTS y conexión con SUNAT (T-Registro y PLAME).
+```bash
+mvn test
+```
